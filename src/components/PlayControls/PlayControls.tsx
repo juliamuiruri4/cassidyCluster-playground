@@ -13,10 +13,10 @@ export interface PlayControlsProps {
   onSpeedChange: (speed: PlaySpeed) => void
 }
 
-const SPEEDS: { value: PlaySpeed; label: string }[] = [
-  { value: 0.5, label: '0.5×' },
-  { value: 1, label: '1×' },
-  { value: 2, label: '2×' },
+const SPEEDS: { value: PlaySpeed; label: string; icon: string }[] = [
+  { value: 0.5, label: '0.5×', icon: '🐢' },
+  { value: 1, label: '1×', icon: '•' },
+  { value: 2, label: '2×', icon: '🐇' },
 ]
 
 export function PlayControls({
@@ -84,7 +84,7 @@ export function PlayControls({
       </div>
 
       <div className={styles.speedControl} role="group" aria-label="Playback speed">
-        {SPEEDS.map(({ value, label }) => (
+        {SPEEDS.map(({ value, label, icon }) => (
           <button
             key={value}
             type="button"
@@ -92,8 +92,9 @@ export function PlayControls({
             aria-label={label}
             aria-pressed={speed === value ? 'true' : 'false'}
             onClick={() => onSpeedChange(value)}
+            title={label}
           >
-            {label}
+            <span aria-hidden="true">{icon}</span>
           </button>
         ))}
       </div>

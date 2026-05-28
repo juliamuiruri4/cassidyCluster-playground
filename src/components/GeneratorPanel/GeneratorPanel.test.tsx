@@ -5,40 +5,11 @@ import { GeneratorPanel } from './GeneratorPanel'
 
 describe('GeneratorPanel', () => {
   const defaultProps = {
-    mode: 'colors' as const,
     length: 12,
-    onModeChange: vi.fn(),
     onGenerate: vi.fn(),
     onLoadExample: vi.fn(),
     onLengthChange: vi.fn(),
   }
-
-  it('renders Colors/Letters/Numbers mode selector', () => {
-    render(<GeneratorPanel {...defaultProps} />)
-    expect(screen.getByRole('button', { name: /colors/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /letters/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /numbers/i })).toBeInTheDocument()
-  })
-
-  it('active mode button has aria-pressed="true"', () => {
-    render(<GeneratorPanel {...defaultProps} mode="letters" />)
-    expect(screen.getByRole('button', { name: /letters/i })).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    )
-    expect(screen.getByRole('button', { name: /colors/i })).toHaveAttribute(
-      'aria-pressed',
-      'false'
-    )
-  })
-
-  it('changing mode calls onModeChange', async () => {
-    const user = userEvent.setup()
-    const onModeChange = vi.fn()
-    render(<GeneratorPanel {...defaultProps} onModeChange={onModeChange} />)
-    await user.click(screen.getByRole('button', { name: /letters/i }))
-    expect(onModeChange).toHaveBeenCalledWith('letters')
-  })
 
   it('generate calls onGenerate', async () => {
     const user = userEvent.setup()
@@ -56,9 +27,35 @@ describe('GeneratorPanel', () => {
     expect(onLoadExample).toHaveBeenCalled()
   })
 
-  it('renders length control', () => {
+  it('renders length value and label', () => {
     render(<GeneratorPanel {...defaultProps} length={12} />)
     const input = screen.getByRole('spinbutton')
     expect(input).toHaveValue(12)
+    expect(screen.getByText(/tiles/i)).toBeInTheDocument()
+  })
+
+  it('decrease button calls onLengthChange with previous value', async () => {
+    const user = userEvent.setup()
+    const onLengthChange = vi.fn()
+    render(
+      <GeneratorPanel {...defaultProps} length={12} onLengthChange={onLengthChange} />,
+    )
+    await user.click(screen.getByRole('button', { name: /decrease length/i }))
+    expect(onLengthChange).toHaveBeenCalledWith(11)
+  })
+
+  it('increase button calls onLengthChange with next value', async () => {
+    const user = userEvent.setup()
+    const onLengthChange = vi.fn()
+    render(
+      <GeneratorPanel {...defaultProps} length={12} onLengthChange={onLengthChange} />,
+    )
+    await user.click(screen.getByRole('button', { name: /increase length/i }))
+    expect(onLengthChange).toHaveBeenCalledWith(13)
+  })
+
+  it('decrease button is disabled at the minimum length', () => {
+    render(<GeneratorPanel {...defaultProps} length={4} />)
+    expect(screen.getByRole('button', { name: /decrease length/i })).toBeDisabled()
   })
 })

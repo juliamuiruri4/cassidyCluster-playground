@@ -1,0 +1,1776 @@
+{
+  "version": "2.11",
+  "children": [
+    {
+      "type": "frame",
+      "id": "zoI6B",
+      "x": 0,
+      "y": 0,
+      "name": "CassidyCluster Playground Screen",
+      "clip": true,
+      "width": 1200,
+      "height": 850,
+      "fill": "$bg_primary",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "jhnXg",
+          "name": "Header",
+          "width": "fill_container",
+          "height": 56,
+          "fill": "$bg_surface",
+          "stroke": {
+            "thickness": {
+              "bottom": 1
+            },
+            "fill": "$border_default"
+          },
+          "padding": [
+            0,
+            24
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "VrJyj",
+              "name": "Logo Section",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 4,
+                  "id": "FwidZ",
+                  "name": "Logo Icon",
+                  "fill": "$accent_primary",
+                  "width": 16,
+                  "height": 16
+                },
+                {
+                  "type": "text",
+                  "id": "VViq1",
+                  "name": "Logo Text",
+                  "fill": "$text_primary",
+                  "content": "CassidyCluster",
+                  "fontFamily": "$font_heading",
+                  "fontSize": 18,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "RO5oG",
+              "name": "Segmented Control",
+              "width": 220,
+              "height": 36,
+              "fill": "$bg_muted",
+              "cornerRadius": 18,
+              "gap": 4,
+              "padding": 4,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "nyiPn",
+                  "name": "Colors Segment",
+                  "fill": "$bg_surface",
+                  "cornerRadius": 14,
+                  "padding": [
+                    6,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "DlW2s",
+                      "name": "Colors Text",
+                      "fill": "$text_primary",
+                      "content": "Colors",
+                      "fontFamily": "$font_body",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UC5zT",
+                  "name": "Letters Segment",
+                  "cornerRadius": 14,
+                  "padding": [
+                    6,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "aiu3e",
+                      "name": "Letters Text",
+                      "fill": "$text_secondary",
+                      "content": "Letters",
+                      "fontFamily": "$font_body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "D5B9U",
+                  "name": "Numbers Segment",
+                  "cornerRadius": 14,
+                  "padding": [
+                    6,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "kjaLI",
+                      "name": "Numbers Text",
+                      "fill": "$text_secondary",
+                      "content": "Numbers",
+                      "fontFamily": "$font_body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yAj0u",
+              "name": "Right Section",
+              "gap": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "UgPky",
+                  "name": "Theme Button",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$bg_muted",
+                  "cornerRadius": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "A0ScSU",
+                      "name": "Moon Icon",
+                      "width": 16,
+                      "height": 16,
+                      "iconFontName": "moon",
+                      "iconFontFamily": "lucide",
+                      "fill": "$text_secondary"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "gv7WN",
+                  "name": "Attribution Link",
+                  "fill": "$text_muted",
+                  "content": "From cassidoo.co",
+                  "fontFamily": "$font_body",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "OJDIq",
+          "name": "Body Row",
+          "width": "fill_container",
+          "height": "fill_container",
+          "children": [
+            {
+              "type": "frame",
+              "id": "g0gQav",
+              "name": "Playground Area",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 32,
+              "padding": [
+                32,
+                40
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "z0JzF",
+                  "name": "Visualizer Stage",
+                  "width": 760,
+                  "height": 160,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "NffdZ",
+                      "x": 0,
+                      "y": 80,
+                      "name": "Tile Grid",
+                      "width": 760,
+                      "height": 60,
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "MVFaI",
+                          "name": "Tile 0",
+                          "width": 56,
+                          "height": 56,
+                          "fill": "$tile_red",
+                          "cornerRadius": 12,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_strong"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0000001a",
+                            "offset": {
+                              "x": 0,
+                              "y": 2
+                            },
+                            "blur": 4
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "WXSIQ",
+                              "x": 18,
+                              "y": 12,
+                              "name": "Label",
+                              "fill": "#FFFFFF",
+                              "content": "A",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "yPBf7",
+                              "x": 40,
+                              "y": 40,
+                              "name": "A11y Symbol",
+                              "fill": "#ffffffb3",
+                              "content": "●",
+                              "fontFamily": "$font_body",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "x3l8P",
+                          "name": "Tile 1",
+                          "width": 56,
+                          "height": 56,
+                          "fill": "$tile_blue",
+                          "cornerRadius": 12,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_strong"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "$tile_blue",
+                            "blur": 8,
+                            "spread": 4
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "u5fpt",
+                              "x": 18,
+                              "y": 12,
+                              "name": "Label",
+                              "fill": "#FFFFFF",
+                              "content": "B",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "mm8M9",
+                              "x": 40,
+                              "y": 40,
+                              "name": "A11y Symbol",
+                              "fill": "#ffffffb3",
+                              "content": "■",
+                              "fontFamily": "$font_body",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ddstY",
+                          "name": "Tile 2",
+                          "width": 56,
+                          "height": 56,
+                          "fill": "$tile_green",
+                          "cornerRadius": 12,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_strong"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "$tile_green",
+                            "blur": 8,
+                            "spread": 4
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "q2YOz",
+                              "x": 18,
+                              "y": 12,
+                              "name": "Label",
+                              "fill": "#FFFFFF",
+                              "content": "C",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "wKSnl",
+                              "x": 40,
+                              "y": 40,
+                              "name": "A11y Symbol",
+                              "fill": "#ffffffb3",
+                              "content": "▲",
+                              "fontFamily": "$font_body",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lz9Um",
+                          "name": "Tile 3",
+                          "width": 56,
+                          "height": 56,
+                          "fill": "$tile_green",
+                          "cornerRadius": 12,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_strong"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "$tile_green",
+                            "blur": 8,
+                            "spread": 4
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "XHVm2",
+                              "x": 18,
+                              "y": 12,
+                              "name": "Label",
+                              "fill": "#FFFFFF",
+                              "content": "C",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "gVZLi",
+                              "x": 40,
+                              "y": 40,
+                              "name": "A11y Symbol",
+                              "fill": "#ffffffb3",
+                              "content": "▲",
+                              "fontFamily": "$font_body",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "DoAgD",
+                          "name": "Tile 4",
+                          "width": 56,
+                          "height": 56,
+                          "fill": "$tile_blue",
+                          "cornerRadius": 12,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_strong"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "$tile_blue",
+                            "blur": 8,
+                            "spread": 4
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "F4gKsL",
+                              "x": 18,
+                              "y": 12,
+                              "name": "Label",
+                              "fill": "#FFFFFF",
+                              "content": "B",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "z06SQ",
+                              "x": 40,
+                              "y": 40,
+                              "name": "A11y Symbol",
+                              "fill": "#ffffffb3",
+                              "content": "■",
+                              "fontFamily": "$font_body",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SFwl5",
+                          "name": "Tile 5",
+                          "width": 56,
+                          "height": 56,
+                          "fill": "$tile_yellow",
+                          "cornerRadius": 12,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_strong"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0000001a",
+                            "offset": {
+                              "x": 0,
+                              "y": 2
+                            },
+                            "blur": 4
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "YmwJp",
+                              "x": 18,
+                              "y": 12,
+                              "name": "Label",
+                              "fill": "#FFFFFF",
+                              "content": "D",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "D39qU",
+                              "x": 40,
+                              "y": 40,
+                              "name": "A11y Symbol",
+                              "fill": "#ffffffb3",
+                              "content": "◆",
+                              "fontFamily": "$font_body",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "S61s9",
+                          "name": "Tile 6",
+                          "width": 56,
+                          "height": 56,
+                          "fill": "$tile_yellow",
+                          "cornerRadius": 12,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_strong"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0000001a",
+                            "offset": {
+                              "x": 0,
+                              "y": 2
+                            },
+                            "blur": 4
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "G2Hmc",
+                              "x": 18,
+                              "y": 12,
+                              "name": "Label",
+                              "fill": "#FFFFFF",
+                              "content": "D",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "J9D0Vn",
+                              "x": 40,
+                              "y": 40,
+                              "name": "A11y Symbol",
+                              "fill": "#ffffffb3",
+                              "content": "◆",
+                              "fontFamily": "$font_body",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dLYpY",
+                          "name": "Tile 7",
+                          "width": 56,
+                          "height": 56,
+                          "fill": "$tile_orange",
+                          "cornerRadius": 12,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_strong"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0000001a",
+                            "offset": {
+                              "x": 0,
+                              "y": 2
+                            },
+                            "blur": 4
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "JQRLQ",
+                              "x": 18,
+                              "y": 12,
+                              "name": "Label",
+                              "fill": "#FFFFFF",
+                              "content": "E",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "ASawk",
+                              "x": 40,
+                              "y": 40,
+                              "name": "A11y Symbol",
+                              "fill": "#ffffffb3",
+                              "content": "★",
+                              "fontFamily": "$font_body",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "PSIBr",
+                          "name": "Tile 8",
+                          "width": 56,
+                          "height": 56,
+                          "fill": "$tile_purple",
+                          "cornerRadius": 12,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_strong"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0000001a",
+                            "offset": {
+                              "x": 0,
+                              "y": 2
+                            },
+                            "blur": 4
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "MqISR",
+                              "x": 18,
+                              "y": 12,
+                              "name": "Label",
+                              "fill": "#FFFFFF",
+                              "content": "F",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "uJSdi",
+                              "x": 40,
+                              "y": 40,
+                              "name": "A11y Symbol",
+                              "fill": "#ffffffb3",
+                              "content": "⬡",
+                              "fontFamily": "$font_body",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "A3Qnm",
+                          "name": "Tile 9",
+                          "width": 56,
+                          "height": 56,
+                          "fill": "$tile_orange",
+                          "cornerRadius": 12,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_strong"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0000001a",
+                            "offset": {
+                              "x": 0,
+                              "y": 2
+                            },
+                            "blur": 4
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "H8i8zs",
+                              "x": 18,
+                              "y": 12,
+                              "name": "Label",
+                              "fill": "#FFFFFF",
+                              "content": "E",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "s4xuQB",
+                              "x": 40,
+                              "y": 40,
+                              "name": "A11y Symbol",
+                              "fill": "#ffffffb3",
+                              "content": "★",
+                              "fontFamily": "$font_body",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "u8NaFM",
+                          "name": "Tile 10",
+                          "width": 56,
+                          "height": 56,
+                          "fill": "$tile_purple",
+                          "cornerRadius": 12,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_strong"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0000001a",
+                            "offset": {
+                              "x": 0,
+                              "y": 2
+                            },
+                            "blur": 4
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "l6hKoI",
+                              "x": 18,
+                              "y": 12,
+                              "name": "Label",
+                              "fill": "#FFFFFF",
+                              "content": "F",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "L8GL7",
+                              "x": 40,
+                              "y": 40,
+                              "name": "A11y Symbol",
+                              "fill": "#ffffffb3",
+                              "content": "⬡",
+                              "fontFamily": "$font_body",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "P9DDBO",
+                          "name": "Tile 11",
+                          "width": 56,
+                          "height": 56,
+                          "fill": "$tile_red",
+                          "cornerRadius": 12,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_strong"
+                          },
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#0000001a",
+                            "offset": {
+                              "x": 0,
+                              "y": 2
+                            },
+                            "blur": 4
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "j3nIy",
+                              "x": 18,
+                              "y": 12,
+                              "name": "Label",
+                              "fill": "#FFFFFF",
+                              "content": "A",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 20,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "XbCnC",
+                              "x": 40,
+                              "y": 40,
+                              "name": "A11y Symbol",
+                              "fill": "#ffffffb3",
+                              "content": "●",
+                              "fontFamily": "$font_body",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "path",
+                      "id": "Sc129",
+                      "layoutPosition": "absolute",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Reversal Arc",
+                      "geometry": "M100 78c40-58 160-58 200 0",
+                      "viewBox": [
+                        0,
+                        0,
+                        760,
+                        80
+                      ],
+                      "fill": "#00000000",
+                      "width": 760,
+                      "height": 80,
+                      "stroke": {
+                        "thickness": 3,
+                        "fill": "$tile_blue"
+                      }
+                    },
+                    {
+                      "type": "frame",
+                      "id": "lVdvp",
+                      "layoutPosition": "absolute",
+                      "x": 158,
+                      "y": 8,
+                      "name": "Arc Badge",
+                      "width": 72,
+                      "height": 20,
+                      "fill": "$bg_surface",
+                      "cornerRadius": 10,
+                      "stroke": {
+                        "thickness": 1,
+                        "fill": "$border_default"
+                      },
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#0000000d",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        },
+                        "blur": 2
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "rRGRt",
+                          "name": "Badge Text",
+                          "fill": "$text_secondary",
+                          "content": "reverse [2…5]",
+                          "fontFamily": "$font_mono",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "AetmL",
+                  "name": "Step Description",
+                  "width": 720,
+                  "fill": "$bg_surface",
+                  "cornerRadius": 12,
+                  "stroke": {
+                    "thickness": 1,
+                    "fill": "$border_default"
+                  },
+                  "padding": [
+                    12,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HKfzW",
+                      "name": "Step Description Text",
+                      "fill": "$text_primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Step 3: Reverse positions 2–5 to cluster Blue.",
+                      "fontFamily": "$font_body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "z3lQPB",
+                  "name": "Playback Bar",
+                  "width": 480,
+                  "height": 52,
+                  "fill": "$bg_surface",
+                  "cornerRadius": 16,
+                  "stroke": {
+                    "thickness": 1,
+                    "fill": "$border_default"
+                  },
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#0000000f",
+                    "offset": {
+                      "x": 0,
+                      "y": 2
+                    },
+                    "blur": 8
+                  },
+                  "gap": 16,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "o8ik7S",
+                      "name": "Buttons",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Hu7aW",
+                          "name": "Prev",
+                          "width": 32,
+                          "height": 32,
+                          "fill": "$bg_muted",
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hCqud",
+                              "name": "Icon",
+                              "fill": "$text_secondary",
+                              "content": "◀",
+                              "fontFamily": "$font_body",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "hzFHJ",
+                          "name": "Play",
+                          "width": 36,
+                          "height": 32,
+                          "fill": "$accent_primary",
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Gh5T2",
+                              "name": "Icon",
+                              "fill": "#FFFFFF",
+                              "content": "II",
+                              "fontFamily": "$font_body",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "G6Kxcj",
+                          "name": "Next",
+                          "width": 32,
+                          "height": 32,
+                          "fill": "$bg_muted",
+                          "cornerRadius": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "e2sDC",
+                              "name": "Icon",
+                              "fill": "$text_secondary",
+                              "content": "▶",
+                              "fontFamily": "$font_body",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ojl8y",
+                      "name": "Progress Track Container",
+                      "width": "fill_container",
+                      "height": 32,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "n33sr",
+                          "name": "Progress Line",
+                          "width": "fill_container",
+                          "height": 6,
+                          "fill": "$bg_muted",
+                          "cornerRadius": 3,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "rEkqo",
+                              "x": 0,
+                              "y": 0,
+                              "name": "Progress Fill",
+                              "fill": "$accent_primary",
+                              "width": 60,
+                              "height": 6
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "w0Vflf",
+                          "name": "Counter",
+                          "fill": "$text_secondary",
+                          "content": "3 / 14",
+                          "fontFamily": "$font_mono",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "f0UPQ",
+                      "name": "Speed Control",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ARuUm",
+                          "name": "Slow",
+                          "fill": "$text_secondary",
+                          "content": "🐢",
+                          "fontFamily": "$font_body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "U85SwP",
+                          "name": "Indicator",
+                          "fill": "$accent_primary",
+                          "content": "●",
+                          "fontFamily": "$font_body",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "U0RwXd",
+                          "name": "Fast",
+                          "fill": "$text_secondary",
+                          "content": "🐇",
+                          "fontFamily": "$font_body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "EBb3M",
+                  "name": "Control Bar",
+                  "width": 720,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Tm5Jg",
+                      "name": "Stepper Row",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Sd975",
+                          "name": "Label",
+                          "fill": "$text_secondary",
+                          "content": "Tiles",
+                          "fontFamily": "$font_body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Zr5zO",
+                          "name": "Stepper Box",
+                          "fill": "$bg_surface",
+                          "cornerRadius": 8,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_default"
+                          },
+                          "gap": 4,
+                          "padding": 2,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "d5TKC",
+                              "name": "Minus",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "$bg_muted",
+                              "cornerRadius": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "kRs5p",
+                                  "fill": "$text_primary",
+                                  "content": "−",
+                                  "fontFamily": "$font_body",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "NIWCH",
+                              "name": "Val",
+                              "fill": "$text_primary",
+                              "content": "12",
+                              "fontFamily": "$font_body",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "yibXT",
+                              "name": "Plus",
+                              "width": 28,
+                              "height": 28,
+                              "fill": "$bg_muted",
+                              "cornerRadius": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "x1v5cQ",
+                                  "fill": "$text_primary",
+                                  "content": "+",
+                                  "fontFamily": "$font_body",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EtBie",
+                      "name": "Actions",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "a1zou",
+                          "name": "Generate Btn",
+                          "height": 36,
+                          "fill": "$accent_primary",
+                          "cornerRadius": 8,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "dee3C",
+                              "fill": "#FFFFFF",
+                              "content": "Generate ✨",
+                              "fontFamily": "$font_body",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "NZ3f3",
+                          "name": "Load Btn",
+                          "height": 36,
+                          "fill": "$bg_surface",
+                          "cornerRadius": 8,
+                          "stroke": {
+                            "thickness": 1,
+                            "fill": "$border_strong"
+                          },
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "TxZXj",
+                              "fill": "$text_primary",
+                              "content": "Load Example",
+                              "fontFamily": "$font_body",
+                              "fontSize": 13,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ozw33",
+              "name": "Code Drawer",
+              "width": 420,
+              "height": "fill_container",
+              "fill": "$bg_surface",
+              "stroke": {
+                "thickness": {
+                  "left": 1
+                },
+                "fill": "$border_default"
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ik1BA",
+                  "name": "Drawer Header",
+                  "width": "fill_container",
+                  "height": 56,
+                  "stroke": {
+                    "thickness": {
+                      "bottom": 1
+                    },
+                    "fill": "$border_default"
+                  },
+                  "padding": [
+                    0,
+                    20
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ggMfv",
+                      "name": "Title",
+                      "fill": "$text_primary",
+                      "content": "Algorithm State & Code",
+                      "fontFamily": "$font_heading",
+                      "fontSize": 15,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "qf2NM",
+                      "name": "Close",
+                      "fill": "$text_secondary",
+                      "content": "✕",
+                      "fontFamily": "$font_body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Z7XVN",
+                  "name": "Code Content Area",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "pIuDA",
+                      "name": "Code Block Content",
+                      "width": "fill_container",
+                      "fill": "#1E1E2E",
+                      "cornerRadius": 12,
+                      "layout": "vertical",
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "N4EZPA",
+                          "name": "Line 0",
+                          "width": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 4,
+                          "padding": [
+                            2,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "JRUm3",
+                              "name": "Line Num",
+                              "fill": "#585B70",
+                              "content": "01",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "saolq",
+                              "name": "Code Content",
+                              "padding": [
+                                0,
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "nzz3I",
+                                  "name": "Line Code",
+                                  "fill": "#CDD6F4",
+                                  "content": "def greedy_cluster(tiles):",
+                                  "fontFamily": "$font_mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SnLZT",
+                          "name": "Line 1",
+                          "width": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 4,
+                          "padding": [
+                            2,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "QaFsg",
+                              "name": "Line Num",
+                              "fill": "#585B70",
+                              "content": "02",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "BGn5Q",
+                              "name": "Code Content",
+                              "padding": [
+                                0,
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GEtd4",
+                                  "name": "Line Code",
+                                  "fill": "#6C7086",
+                                  "content": "    # Group closest like-tiles first",
+                                  "fontFamily": "$font_mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "AtVNC",
+                          "name": "Line 2",
+                          "width": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 4,
+                          "padding": [
+                            2,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hUEzE",
+                              "name": "Line Num",
+                              "fill": "#585B70",
+                              "content": "03",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "I4RG3",
+                              "name": "Code Content",
+                              "padding": [
+                                0,
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "N0SL4",
+                                  "name": "Line Code",
+                                  "fill": "#CDD6F4",
+                                  "content": "    for i, target_val in enumerate(tiles):",
+                                  "fontFamily": "$font_mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Diikx",
+                          "name": "Line 3",
+                          "width": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 4,
+                          "padding": [
+                            2,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LjL1R",
+                              "name": "Line Num",
+                              "fill": "#585B70",
+                              "content": "04",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "UnLXo",
+                              "name": "Code Content",
+                              "padding": [
+                                0,
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "vyENm",
+                                  "name": "Line Code",
+                                  "fill": "#CDD6F4",
+                                  "content": "        segment = find_next_tail(tiles, i)",
+                                  "fontFamily": "$font_mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "R7Taf",
+                          "name": "Line 4",
+                          "width": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 4,
+                          "padding": [
+                            2,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "gpdpo",
+                              "name": "Line Num",
+                              "fill": "#585B70",
+                              "content": "05",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "w4EI5",
+                              "name": "Code Content",
+                              "padding": [
+                                0,
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "qYJ70",
+                                  "name": "Line Code",
+                                  "fill": "#6C7086",
+                                  "content": "        # Active step: reverse sub-segment",
+                                  "fontFamily": "$font_mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "rjzT6",
+                          "name": "Line 5",
+                          "width": "fill_container",
+                          "fill": "#2a7de11a",
+                          "cornerRadius": 4,
+                          "stroke": {
+                            "thickness": {
+                              "left": 3
+                            },
+                            "fill": "$accent_primary"
+                          },
+                          "padding": [
+                            2,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "uuMMF",
+                              "name": "Line Num",
+                              "fill": "$accent_primary",
+                              "content": "06",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "xB6DO",
+                              "name": "Code Content",
+                              "padding": [
+                                0,
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "s5ioM",
+                                  "name": "Line Code",
+                                  "fill": "$accent_primary",
+                                  "content": "        tiles[i:segment.end] = reversed_segment",
+                                  "fontFamily": "$font_mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "g4tfNB",
+                          "name": "Line 6",
+                          "width": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 4,
+                          "padding": [
+                            2,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "u4Vbb5",
+                              "name": "Line Num",
+                              "fill": "#585B70",
+                              "content": "07",
+                              "fontFamily": "$font_mono",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "B00nC",
+                              "name": "Code Content",
+                              "padding": [
+                                0,
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GMvsk",
+                                  "name": "Line Code",
+                                  "fill": "#CDD6F4",
+                                  "content": "        yield step",
+                                  "fontFamily": "$font_mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "tile_blue": {
+      "type": "color",
+      "value": "#2A7DE1"
+    },
+    "tile_green": {
+      "type": "color",
+      "value": "#2ECC71"
+    },
+    "tile_orange": {
+      "type": "color",
+      "value": "#F39C12"
+    },
+    "tile_purple": {
+      "type": "color",
+      "value": "#8E44AD"
+    },
+    "tile_red": {
+      "type": "color",
+      "value": "#E63946"
+    },
+    "tile_yellow": {
+      "type": "color",
+      "value": "#F4D03F"
+    },
+    "accent_danger": {
+      "type": "color",
+      "value": "#E63946"
+    },
+    "accent_primary": {
+      "type": "color",
+      "value": "#2A7DE1"
+    },
+    "accent_primary_hover": {
+      "type": "color",
+      "value": "#1A5FC8"
+    },
+    "accent_success": {
+      "type": "color",
+      "value": "#2ECC71"
+    },
+    "accent_warm": {
+      "type": "color",
+      "value": "#F39C12"
+    },
+    "bg_muted": {
+      "type": "color",
+      "value": "#F3F2EE"
+    },
+    "bg_primary": {
+      "type": "color",
+      "value": "#FAFAF8"
+    },
+    "bg_surface": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "bg_surface_elevated": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "border_default": {
+      "type": "color",
+      "value": "#E8E6E1"
+    },
+    "border_strong": {
+      "type": "color",
+      "value": "#D1CFC9"
+    },
+    "font_body": {
+      "type": "string",
+      "value": "Inter"
+    },
+    "font_heading": {
+      "type": "string",
+      "value": "Space Grotesk"
+    },
+    "font_mono": {
+      "type": "string",
+      "value": "JetBrains Mono"
+    },
+    "sandbox_amber": {
+      "type": "color",
+      "value": "#F59E0B"
+    },
+    "text_muted": {
+      "type": "color",
+      "value": "#9B9B9B"
+    },
+    "text_primary": {
+      "type": "color",
+      "value": "#1A1A1A"
+    },
+    "text_secondary": {
+      "type": "color",
+      "value": "#6B6B6B"
+    }
+  }
+}

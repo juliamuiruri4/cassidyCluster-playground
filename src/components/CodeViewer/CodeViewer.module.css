@@ -1,3 +1,16 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-surface, #fff);
+  border-left: 1px solid var(--border-default, #e8e6e1);
+}
+
+.panel .code {
+  background: #1e1e2e;
+  border-radius: var(--radius-md, 8px);
+}
+
 .drawer {
   position: fixed;
   top: 0;

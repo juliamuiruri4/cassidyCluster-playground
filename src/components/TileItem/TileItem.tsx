@@ -12,6 +12,15 @@ const COLOR_SYMBOLS: Record<ColorName, string> = {
   purple: '⬡',
 }
 
+const COLOR_LETTERS: Record<ColorName, string> = {
+  red: 'A',
+  blue: 'B',
+  green: 'C',
+  yellow: 'D',
+  orange: 'E',
+  purple: 'F',
+}
+
 export interface TileItemProps {
   value: string
   mode: TileMode
@@ -20,6 +29,7 @@ export interface TileItemProps {
   highlighted?: boolean
   sandbox?: boolean
   onClick?: (index: number) => void
+  tileRef?: (el: HTMLButtonElement | null) => void
 }
 
 export function TileItem({
@@ -30,6 +40,7 @@ export function TileItem({
   highlighted = false,
   sandbox = false,
   onClick,
+  tileRef,
 }: TileItemProps) {
   const isColor = mode === 'colors'
   const colorName = isColor ? (value as ColorName) : undefined
@@ -53,6 +64,7 @@ export function TileItem({
 
   return (
     <button
+      ref={tileRef}
       type="button"
       className={classNames}
       aria-label={ariaLabel}
@@ -61,10 +73,15 @@ export function TileItem({
       data-sandbox={sandbox ? 'true' : undefined}
       onClick={() => onClick?.(index)}
     >
-      {isColor ? (
-        <span className={styles.symbol} aria-hidden="true">
-          {symbol}
-        </span>
+      {isColor && colorName ? (
+        <>
+          <span className={styles.colorLetter} aria-hidden="true">
+            {COLOR_LETTERS[colorName]}
+          </span>
+          <span className={styles.symbol} aria-hidden="true">
+            {symbol}
+          </span>
+        </>
       ) : (
         <span className={styles.label}>{value}</span>
       )}

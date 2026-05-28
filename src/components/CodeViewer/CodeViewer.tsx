@@ -3,8 +3,8 @@ import { CASSIDY_CLUSTER_SOURCE_LINES } from '../../core/stepper'
 import styles from './CodeViewer.module.css'
 
 export interface CodeViewerProps {
-  isOpen: boolean
-  onClose: () => void
+  isOpen?: boolean
+  onClose?: () => void
   highlightedLines?: number[]
   codeBranch?: 'bridging-span' | 'tail-cluster' | null
   stepDescription?: string
@@ -17,50 +17,58 @@ export function CodeViewer({
   codeBranch = null,
   stepDescription,
 }: CodeViewerProps) {
+  const isModal = typeof isOpen === 'boolean'
   const dialogRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!isOpen) return
+    if (!isModal || !isOpen || !onClose) return
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose()
-      }
+      if (e.key === 'Escape') onClose()
     }
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, onClose])
+  }, [isModal, isOpen, onClose])
 
   useEffect(() => {
-    if (isOpen && dialogRef.current) {
+    if (isModal && isOpen && dialogRef.current) {
       dialogRef.current.focus()
     }
-  }, [isOpen])
+  }, [isModal, isOpen])
 
-  if (!isOpen) return null
+  if (isModal && !isOpen) return null
+
+  const containerClass = isModal ? styles.drawer : styles.panel
+  const containerProps = isModal
+    ? {
+        role: 'dialog' as const,
+        'aria-modal': 'true' as const,
+        tabIndex: -1,
+        onKeyDown: (e: React.KeyboardEvent) => {
+          if (e.key === 'Escape') onClose?.()
+        },
+      }
+    : {}
 
   return (
-    <div
+    <aside
       ref={dialogRef}
-      className={styles.drawer}
-      role="dialog"
-      aria-modal="true"
+      className={containerClass}
       aria-label="cassidyCluster algorithm source code"
-      tabIndex={-1}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') onClose()
-      }}
+      {...containerProps}
     >
       <div className={styles.header}>
         <h2 className={styles.title}>Algorithm Steps</h2>
-        <button
-          type="button"
-          className={styles.closeButton}
-          aria-label="Close"
-          onClick={onClose}
-        >
-          ✕
-        </button>
+        {isModal && onClose && (
+          <button
+            type="button"
+            className={styles.closeButton}
+            aria-label="Close"
+            onClick={onClose}
+          >
+            ✕
+          </button>
+        )}
       </div>
 
       <div className={styles.codeContainer}>
@@ -90,6 +98,6 @@ export function CodeViewer({
           <p>{stepDescription}</p>
         </div>
       )}
-    </div>
+    </aside>
   )
 }

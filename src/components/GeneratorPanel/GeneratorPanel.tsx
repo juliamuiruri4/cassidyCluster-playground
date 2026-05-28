@@ -1,45 +1,20 @@
-import type { TileMode } from '../../core/types'
 import styles from './GeneratorPanel.module.css'
 
 export interface GeneratorPanelProps {
-  mode: TileMode
   length: number
-  onModeChange: (mode: TileMode) => void
   onGenerate: () => void
   onLoadExample: () => void
   onLengthChange: (length: number) => void
 }
 
-const MODES: { value: TileMode; label: string }[] = [
-  { value: 'colors', label: 'Colors' },
-  { value: 'letters', label: 'Letters' },
-  { value: 'numbers', label: 'Numbers' },
-]
-
 export function GeneratorPanel({
-  mode,
   length,
-  onModeChange,
   onGenerate,
   onLoadExample,
   onLengthChange,
 }: GeneratorPanelProps) {
   return (
     <div className={styles.panel}>
-      <div className={styles.modeSelector} role="group" aria-label="Tile mode">
-        {MODES.map(({ value, label }) => (
-          <button
-            key={value}
-            type="button"
-            className={`${styles.modeButton} ${mode === value ? styles.active : ''}`}
-            aria-pressed={mode === value ? 'true' : 'false'}
-            onClick={() => onModeChange(value)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
       <div className={styles.lengthControl}>
         <label className={styles.lengthLabel} htmlFor="tile-length">
           Tiles
@@ -81,7 +56,7 @@ export function GeneratorPanel({
           className={styles.generateButton}
           onClick={onGenerate}
         >
-          Generate ✨
+          Generate <span aria-hidden="true">✨</span>
         </button>
         <button
           type="button"
