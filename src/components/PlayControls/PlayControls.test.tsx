@@ -21,7 +21,7 @@ describe('PlayControls', () => {
   })
 
   it('next button is disabled at the end', () => {
-    render(<PlayControls {...defaultProps} currentStep={13} totalSteps={14} />)
+    render(<PlayControls {...defaultProps} currentStep={14} totalSteps={14} />)
     expect(screen.getByRole('button', { name: /next/i })).toBeDisabled()
   })
 
@@ -47,7 +47,7 @@ describe('PlayControls', () => {
 
   it('renders step counter', () => {
     render(<PlayControls {...defaultProps} currentStep={3} totalSteps={14} />)
-    expect(screen.getByText('4 / 14')).toBeInTheDocument()
+    expect(screen.getByText('3 / 14')).toBeInTheDocument()
   })
 
   it('renders progress bar', () => {
@@ -56,7 +56,8 @@ describe('PlayControls', () => {
     )
     const progressBar = container.querySelector('[role="progressbar"]')
     expect(progressBar).toBeInTheDocument()
-    expect(progressBar).toHaveAttribute('aria-valuenow', '4')
+    expect(progressBar).toHaveAttribute('aria-valuenow', '3')
+    expect(progressBar).toHaveAttribute('aria-valuemin', '0')
     expect(progressBar).toHaveAttribute('aria-valuemax', '14')
   })
 

@@ -67,4 +67,10 @@ describe('generateSequence', () => {
   it('does not return a trivially already-grouped sequence', () => {
     expect(isAlreadyGrouped(generateSequence('numbers', 16, 7))).toBe(false)
   })
+
+  it('avoids already-grouped sequences across deterministic seeds when duplicates exist', () => {
+    for (let seed = 0; seed < 100; seed++) {
+      expect(isAlreadyGrouped(generateSequence('letters', 12, seed))).toBe(false)
+    }
+  })
 })

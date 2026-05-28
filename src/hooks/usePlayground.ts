@@ -32,8 +32,8 @@ export interface PlaygroundState {
   nextStep: () => void
   prevStep: () => void
   reset: () => void
-  setMode: (mode: TileMode) => void
-  manualSwap: (firstIndex: number, secondIndex: number) => void
+  setMode: (mode: TileMode, length?: number) => void
+  manualReverse: (firstIndex: number, secondIndex: number) => void
   selectTile: (index: number) => void
   runFromCurrentState: () => void
   play: () => void
@@ -47,10 +47,16 @@ function clampStepIndex(index: number, steps: AlgorithmStep[]) {
   return Math.max(0, Math.min(index, steps.length))
 }
 
-function swapValues(values: TileValue[], firstIndex: number, secondIndex: number) {
-  const swapped = [...values]
-  ;[swapped[firstIndex], swapped[secondIndex]] = [swapped[secondIndex], swapped[firstIndex]]
-  return swapped
+function reverseRangeValues(values: TileValue[], firstIndex: number, secondIndex: number) {
+  const next = [...values]
+  let left = Math.min(firstIndex, secondIndex)
+  let right = Math.max(firstIndex, secondIndex)
+  while (left < right) {
+    ;[next[left], next[right]] = [next[right], next[left]]
+    left++
+    right--
+  }
+  return next
 }
 
 function isValidIndex(index: number, values: TileValue[]) {
@@ -97,10 +103,12 @@ export function usePlayground(): PlaygroundState {
   }, [replaceBaseSequence])
 
   const nextStep = useCallback(() => {
+    setSelectedTileIndex(null)
     setCurrentStepIndex((index) => clampStepIndex(index + 1, steps))
   }, [steps])
 
   const prevStep = useCallback(() => {
+    setSelectedTileIndex(null)
     setCurrentStepIndex((index) => clampStepIndex(index - 1, steps))
   }, [steps])
 
@@ -112,22 +120,24 @@ export function usePlayground(): PlaygroundState {
   }, [])
 
   const setMode = useCallback(
-    (nextMode: TileMode) => {
+    (nextMode: TileMode, length?: number) => {
       if (nextMode === 'letters') {
         replaceBaseSequence('letters', BLOG_EXAMPLE_SEQUENCE, false)
         return
       }
 
-      const nextLength = initialSequence.length || DEFAULT_GENERATED_LENGTH
+      const nextLength = (length ?? initialSequence.length) || DEFAULT_GENERATED_LENGTH
       const nextSequence = generateSequence(nextMode, nextLength)
       replaceBaseSequence(nextMode, nextSequence, false)
     },
     [initialSequence.length, replaceBaseSequence],
   )
 
-  const manualSwap = useCallback(
+  const manualReverse = useCallback(
     (firstIndex: number, secondIndex: number) => {
       if (
+        isPlaying ||
+        currentStepIndex > 0 ||
         firstIndex === secondIndex ||
         !isValidIndex(firstIndex, sequence) ||
         !isValidIndex(secondIndex, sequence)
@@ -136,7 +146,7 @@ export function usePlayground(): PlaygroundState {
         return
       }
 
-      const nextSequence = swapValues(sequence, firstIndex, secondIndex)
+      const nextSequence = reverseRangeValues(sequence, firstIndex, secondIndex)
       setInitialSequence(nextSequence)
       setSteps(getSteps(nextSequence))
       setCurrentStepIndex(0)
@@ -144,12 +154,15 @@ export function usePlayground(): PlaygroundState {
       setIsPlaying(false)
       setIsSandbox(true)
     },
-    [sequence],
+    [currentStepIndex, isPlaying, sequence],
   )
 
   const selectTile = useCallback(
     (index: number) => {
-      if (!isValidIndex(index, sequence)) return
+      if (isPlaying || currentStepIndex > 0 || !isValidIndex(index, sequence)) {
+        setSelectedTileIndex(null)
+        return
+      }
 
       if (selectedTileIndex === null) {
         setSelectedTileIndex(index)
@@ -161,23 +174,31 @@ export function usePlayground(): PlaygroundState {
         return
       }
 
-      manualSwap(selectedTileIndex, index)
+      manualReverse(selectedTileIndex, index)
     },
-    [manualSwap, selectedTileIndex, sequence],
+    [currentStepIndex, isPlaying, manualReverse, selectedTileIndex, sequence],
   )
 
   const runFromCurrentState = useCallback(() => {
-    setInitialSequence(sequence)
-    setSteps(getSteps(sequence))
+    const baseSequence = sequence
+    const nextSteps = getSteps(baseSequence)
+    setInitialSequence(baseSequence)
+    setSteps(nextSteps)
     setCurrentStepIndex(0)
     setSelectedTileIndex(null)
-    setIsPlaying(false)
     setIsSandbox(false)
+    setIsPlaying(nextSteps.length > 0)
   }, [sequence])
 
-  const play = useCallback(() => setIsPlaying(true), [])
+  const play = useCallback(() => {
+    setSelectedTileIndex(null)
+    setIsPlaying(true)
+  }, [])
   const pause = useCallback(() => setIsPlaying(false), [])
-  const togglePlay = useCallback(() => setIsPlaying((playing) => !playing), [])
+  const togglePlay = useCallback(() => {
+    setSelectedTileIndex(null)
+    setIsPlaying((playing) => !playing)
+  }, [])
 
   const canGoPrev = currentStepIndex > 0
   const canGoNext = currentStepIndex < steps.length
@@ -202,7 +223,7 @@ export function usePlayground(): PlaygroundState {
     prevStep,
     reset,
     setMode,
-    manualSwap,
+    manualReverse,
     selectTile,
     runFromCurrentState,
     play,

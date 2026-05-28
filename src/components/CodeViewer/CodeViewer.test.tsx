@@ -61,7 +61,7 @@ describe('CodeViewer', () => {
   it('Escape key calls onClose', () => {
     const onClose = vi.fn()
     render(<CodeViewer {...defaultProps} onClose={onClose} />)
-    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
+    fireEvent.keyDown(document, { key: 'Escape' })
     expect(onClose).toHaveBeenCalled()
   })
 

@@ -67,4 +67,22 @@ describe('TileGrid', () => {
     expect(buttons[2]).toHaveAttribute('data-selected', 'true')
     expect(buttons[0]).not.toHaveAttribute('data-selected', 'true')
   })
+
+  it('disables tile buttons when disabled is true', async () => {
+    const user = userEvent.setup()
+    const onSelect = vi.fn()
+    render(
+      <TileGrid
+        tiles={defaultTiles}
+        mode="letters"
+        disabled
+        onTileClick={onSelect}
+      />
+    )
+
+    const buttons = screen.getAllByRole('button')
+    expect(buttons[0]).toBeDisabled()
+    await user.click(buttons[0])
+    expect(onSelect).not.toHaveBeenCalled()
+  })
 })

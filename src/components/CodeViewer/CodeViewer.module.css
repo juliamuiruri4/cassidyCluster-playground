@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-width: 0;
   background: var(--bg-surface, #fff);
   border-left: 1px solid var(--border-default, #e8e6e1);
 }
@@ -71,24 +72,27 @@
 .codeContainer {
   flex: 1;
   overflow-y: auto;
-  padding: var(--space-md, 16px);
+  min-width: 0;
+  padding: var(--space-sm, 8px) var(--space-md, 16px);
 }
 
 .code {
   background: #1e1e2e;
   border-radius: var(--radius-md, 8px);
-  padding: var(--space-md, 16px);
+  padding: var(--space-sm, 8px) var(--space-xs, 4px);
   margin: 0;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  line-height: 1.7;
-  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.6;
+  min-width: 0;
 }
 
 .codeLine {
   display: flex;
+  align-items: flex-start;
   padding: 0 var(--space-xs, 4px);
   border-left: 3px solid transparent;
+  min-width: 0;
 }
 
 .codeLine.highlighted[data-code-branch="bridging-span"] {
@@ -102,7 +106,7 @@
 }
 
 .lineNumber {
-  width: 40px;
+  width: 28px;
   text-align: right;
   padding-right: var(--space-sm, 8px);
   color: var(--text-muted, #6b6b65);
@@ -112,7 +116,10 @@
 
 .lineContent {
   color: #cdd6f4;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  flex: 1;
 }
 
 .stepDescription {

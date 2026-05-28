@@ -1,7 +1,28 @@
 {
   "name": "cassidy-cluster-playground",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "An interactive web visualizer for the cassidyCluster greedy grouping algorithm — a toy that also teaches.",
+  "license": "MIT",
+  "author": "Julia Muiruri",
+  "homepage": "https://juliamuiruri4.github.io/cassidyCluster-playground/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/juliamuiruri4/cassidyCluster-playground.git"
+  },
+  "bugs": {
+    "url": "https://github.com/juliamuiruri4/cassidyCluster-playground/issues"
+  },
+  "keywords": [
+    "algorithm",
+    "visualization",
+    "playground",
+    "react",
+    "vite",
+    "typescript",
+    "cassidycluster",
+    "education"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",

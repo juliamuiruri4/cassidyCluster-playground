@@ -44,9 +44,6 @@ export function CodeViewer({
         role: 'dialog' as const,
         'aria-modal': 'true' as const,
         tabIndex: -1,
-        onKeyDown: (e: React.KeyboardEvent) => {
-          if (e.key === 'Escape') onClose?.()
-        },
       }
     : {}
 

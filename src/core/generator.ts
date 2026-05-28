@@ -50,6 +50,7 @@ export function generateSequence(mode: TileMode, length: number, seed = Date.now
   const pool = shuffle(valuesForMode(mode), random)
   const distinctCount = length >= 4 ? 4 : length
   const selected = pool.slice(0, distinctCount)
+  const canAvoidGroupedOrder = length > distinctCount
   const sequence: TileValue[] = []
 
   for (let index = 0; index < length; index++) {
@@ -58,12 +59,12 @@ export function generateSequence(mode: TileMode, length: number, seed = Date.now
 
   let shuffled = shuffle(sequence, random)
   let attempts = 0
-  while (length > 2 && isAlreadyGrouped(shuffled) && attempts < 20) {
+  while (canAvoidGroupedOrder && isAlreadyGrouped(shuffled) && attempts < 20) {
     shuffled = shuffle(sequence, random)
     attempts++
   }
 
-  if (length > 2 && isAlreadyGrouped(shuffled)) {
+  if (canAvoidGroupedOrder && isAlreadyGrouped(shuffled)) {
     shuffled = [...sequence]
   }
 

@@ -19,7 +19,7 @@ export function HeaderBar({ mode, isDark, onModeChange, onToggleTheme }: HeaderB
     <header className={styles.header}>
       <div className={styles.brand}>
         <span className={styles.brandMark} aria-hidden="true" />
-        <span className={styles.brandName}>cassidyCluster</span>
+        <span className={styles.brandName}>cassidyCluster Playground</span>
       </div>
 
       <nav className={styles.tabs} role="group" aria-label="Tile mode">

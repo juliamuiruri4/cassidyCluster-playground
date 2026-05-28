@@ -93,6 +93,15 @@ describe('usePlayground', () => {
     expect(result.current.isSandbox).toBe(false)
   })
 
+  it('uses the provided length when switching generated modes', () => {
+    const { result } = renderHook(() => usePlayground())
+
+    act(() => result.current.setMode('numbers', 12))
+
+    expect(result.current.mode).toBe('numbers')
+    expect(result.current.sequence).toHaveLength(12)
+  })
+
   it('resets to the current generated sequence and clears transient state', () => {
     const { result } = renderHook(() => usePlayground())
 
@@ -131,15 +140,54 @@ describe('usePlayground', () => {
     expect(result.current.isSandbox).toBe(true)
   })
 
-  it('recomputes steps after manualSwap so the final state matches cassidyCluster', () => {
+  it('ignores tile selections while playback is active', () => {
     const { result } = renderHook(() => usePlayground())
 
-    act(() => result.current.manualSwap(0, 1))
+    act(() => result.current.play())
+    act(() => result.current.selectTile(0))
+
+    expect(result.current.selectedTileIndex).toBeNull()
+    expect(result.current.sequence).toEqual(BLOG_EXAMPLE_SEQUENCE)
+  })
+
+  it('ignores tile selections after stepping until the state is reset or committed', () => {
+    const { result } = renderHook(() => usePlayground())
+
+    act(() => result.current.nextStep())
+    const steppedSequence = result.current.sequence
+    act(() => result.current.selectTile(0))
+
+    expect(result.current.selectedTileIndex).toBeNull()
+    expect(result.current.sequence).toEqual(steppedSequence)
+  })
+
+  it('recomputes steps after manualReverse so the final state matches cassidyCluster', () => {
+    const { result } = renderHook(() => usePlayground())
+
+    act(() => result.current.manualReverse(0, 1))
 
     const manuallyModified = result.current.sequence
     expect(result.current.steps.at(-1)?.state).toEqual(cassidyCluster(manuallyModified))
     expect(result.current.isSandbox).toBe(true)
     expect(result.current.currentStepIndex).toBe(0)
+  })
+
+  it('reverses the full range between the two clicked tiles, not just the endpoints', () => {
+    const { result } = renderHook(() => usePlayground())
+    const before = result.current.sequence
+
+    act(() => result.current.manualReverse(2, 6))
+
+    const after = result.current.sequence
+    const expected = [...before]
+    let l = 2
+    let r = 6
+    while (l < r) {
+      ;[expected[l], expected[r]] = [expected[r], expected[l]]
+      l++
+      r--
+    }
+    expect(after).toEqual(expected)
   })
 
   it('can rerun the algorithm from the current visible state as a committed base', () => {
@@ -154,6 +202,8 @@ describe('usePlayground', () => {
     expect(result.current.currentStepIndex).toBe(0)
     expect(result.current.currentStep).toBeNull()
     expect(result.current.isSandbox).toBe(false)
+    // Should start auto-playing so the user sees the algorithm run.
+    expect(result.current.isPlaying).toBe(true)
   })
 
   it('supports play, pause, and togglePlay without timers', () => {

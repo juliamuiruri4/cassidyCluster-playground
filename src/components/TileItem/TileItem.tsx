@@ -28,6 +28,7 @@ export interface TileItemProps {
   selected?: boolean
   highlighted?: boolean
   sandbox?: boolean
+  disabled?: boolean
   onClick?: (index: number) => void
   tileRef?: (el: HTMLButtonElement | null) => void
 }
@@ -39,6 +40,7 @@ export function TileItem({
   selected = false,
   highlighted = false,
   sandbox = false,
+  disabled = false,
   onClick,
   tileRef,
 }: TileItemProps) {
@@ -71,7 +73,8 @@ export function TileItem({
       data-selected={selected ? 'true' : undefined}
       data-highlighted={highlighted ? 'true' : undefined}
       data-sandbox={sandbox ? 'true' : undefined}
-      onClick={() => onClick?.(index)}
+      disabled={disabled}
+      onClick={disabled ? undefined : () => onClick?.(index)}
     >
       {isColor && colorName ? (
         <>

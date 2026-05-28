@@ -10,6 +10,7 @@ export interface TileGridProps {
   reverseRange?: [number, number]
   selectedIndex?: number
   sandboxIndices?: number[]
+  disabled?: boolean
   onTileClick?: (index: number) => void
   targetLabel?: string
 }
@@ -41,6 +42,19 @@ function animateSlide(el: HTMLElement, dx: number) {
       el.style.transform = ''
     }
   }, ANIM_DURATION_MS + 50)
+}
+
+function getUntransformedRect(el: HTMLElement) {
+  if (!el.style.transform) return el.getBoundingClientRect()
+
+  const transform = el.style.transform
+  const transition = el.style.transition
+  el.style.transition = 'none'
+  el.style.transform = ''
+  const rect = el.getBoundingClientRect()
+  el.style.transform = transform
+  el.style.transition = transition
+  return rect
 }
 
 function animateGenericSwap(
@@ -75,20 +89,57 @@ export function TileGrid({
   reverseRange,
   selectedIndex,
   sandboxIndices = [],
+  disabled = false,
   onTileClick,
   targetLabel,
 }: TileGridProps) {
   const gridRef = useRef<HTMLDivElement>(null)
   const tileRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const tileRefCallbacks = useRef<Array<(el: HTMLButtonElement | null) => void>>([])
   const prevTilesRef = useRef<string[]>(tiles)
   const [arcGeometry, setArcGeometry] = useState<ArcGeometry | null>(null)
 
-  const setTileRef = useCallback(
-    (index: number) => (el: HTMLButtonElement | null) => {
-      tileRefs.current[index] = el
-    },
-    [],
-  )
+  const setTileRef = useCallback((index: number) => {
+    if (!tileRefCallbacks.current[index]) {
+      tileRefCallbacks.current[index] = (el: HTMLButtonElement | null) => {
+        tileRefs.current[index] = el
+      }
+    }
+    return tileRefCallbacks.current[index]
+  }, [])
+
+  const measureArcGeometry = useCallback(() => {
+    if (!reverseRange || !gridRef.current) {
+      setArcGeometry(null)
+      return
+    }
+
+    const [leftIndex, rightIndex] = reverseRange
+    const leftEl = tileRefs.current[leftIndex]
+    const rightEl = tileRefs.current[rightIndex]
+
+    if (!leftEl || !rightEl) {
+      setArcGeometry(null)
+      return
+    }
+
+    const gridRect = gridRef.current.getBoundingClientRect()
+    const leftRect = getUntransformedRect(leftEl)
+    const rightRect = getUntransformedRect(rightEl)
+    const leftCenter = leftRect.left + leftRect.width / 2 - gridRect.left
+    const rightCenter = rightRect.left + rightRect.width / 2 - gridRect.left
+
+    setArcGeometry({
+      left: Math.min(leftCenter, rightCenter),
+      width: Math.abs(rightCenter - leftCenter),
+      top: 0,
+      height: 56,
+    })
+  }, [reverseRange])
+
+  useLayoutEffect(() => {
+    measureArcGeometry()
+  }, [measureArcGeometry, tiles])
 
   // FLIP-style reversal animation: when tiles update due to a reversal step,
   // slide each tile from its previous position to its new position.
@@ -151,56 +202,11 @@ export function TileGrid({
     }
   }, [tiles, reverseRange])
 
-  useLayoutEffect(() => {
-    if (!reverseRange || !gridRef.current) {
-      setArcGeometry(null)
-      return
-    }
-    const [leftIndex, rightIndex] = reverseRange
-    const leftEl = tileRefs.current[leftIndex]
-    const rightEl = tileRefs.current[rightIndex]
-    const gridRect = gridRef.current.getBoundingClientRect()
-
-    if (!leftEl || !rightEl) {
-      setArcGeometry(null)
-      return
-    }
-
-    const leftRect = leftEl.getBoundingClientRect()
-    const rightRect = rightEl.getBoundingClientRect()
-    const leftCenter = leftRect.left + leftRect.width / 2 - gridRect.left
-    const rightCenter = rightRect.left + rightRect.width / 2 - gridRect.left
-
-    setArcGeometry({
-      left: Math.min(leftCenter, rightCenter),
-      width: Math.abs(rightCenter - leftCenter),
-      top: 0,
-      height: 56,
-    })
-  }, [reverseRange, tiles])
-
   useEffect(() => {
     if (!reverseRange) return
-    const handleResize = () => {
-      const [leftIndex, rightIndex] = reverseRange
-      const leftEl = tileRefs.current[leftIndex]
-      const rightEl = tileRefs.current[rightIndex]
-      if (!leftEl || !rightEl || !gridRef.current) return
-      const gridRect = gridRef.current.getBoundingClientRect()
-      const leftRect = leftEl.getBoundingClientRect()
-      const rightRect = rightEl.getBoundingClientRect()
-      const leftCenter = leftRect.left + leftRect.width / 2 - gridRect.left
-      const rightCenter = rightRect.left + rightRect.width / 2 - gridRect.left
-      setArcGeometry({
-        left: Math.min(leftCenter, rightCenter),
-        width: Math.abs(rightCenter - leftCenter),
-        top: 0,
-        height: 56,
-      })
-    }
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
-  }, [reverseRange])
+    window.addEventListener('resize', measureArcGeometry)
+    return () => window.removeEventListener('resize', measureArcGeometry)
+  }, [measureArcGeometry, reverseRange])
 
   return (
     <div className={styles.gridContainer}>
@@ -253,6 +259,12 @@ export function TileGrid({
         role="group"
         aria-label="Tile sequence"
       >
+        {/*
+          We cache a stable ref callback per tile index so React doesn't
+          remount the ref on every render. Reading the cache during render
+          is intentional and safe here — eslint can't see through the helper.
+        */}
+        {/* eslint-disable-next-line react-hooks/refs */}
         {tiles.map((value, index) => {
           const isHighlighted = highlightedRange
             ? index >= highlightedRange[0] && index <= highlightedRange[1]
@@ -269,6 +281,7 @@ export function TileGrid({
               highlighted={isHighlighted}
               selected={isSelected}
               sandbox={isSandbox}
+              disabled={disabled}
               onClick={onTileClick}
               tileRef={setTileRef(index)}
             />

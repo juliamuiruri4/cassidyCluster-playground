@@ -19,6 +19,7 @@ function App() {
   const [length, setLength] = useState(playground.initialSequence.length)
   const [speed, setSpeed] = useState<PlaySpeed>(1)
   const [isDark, setIsDark] = useState(false)
+  const { canGoNext, isPlaying, nextStep, pause } = playground
 
   useEffect(() => {
     document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
@@ -30,16 +31,16 @@ function App() {
   }, [playground.currentStep])
 
   useEffect(() => {
-    if (!playground.isPlaying) return
-    if (!playground.canGoNext) {
-      playground.pause()
+    if (!isPlaying) return
+    if (!canGoNext) {
+      pause()
       return
     }
     const timerId = window.setTimeout(() => {
-      playground.nextStep()
+      nextStep()
     }, PLAY_DELAY_BY_SPEED[speed])
     return () => window.clearTimeout(timerId)
-  }, [playground, speed])
+  }, [canGoNext, isPlaying, nextStep, pause, speed])
 
   const handleGenerate = () => {
     playground.generate({ mode: playground.mode, length })
@@ -51,7 +52,7 @@ function App() {
   }
 
   const handleModeChange = (mode: Parameters<typeof playground.setMode>[0]) => {
-    playground.setMode(mode)
+    playground.setMode(mode, length)
     if (mode === 'letters') setLength(22)
   }
 
@@ -86,6 +87,7 @@ function App() {
               reverseRange={highlightedRange}
               selectedIndex={playground.selectedTileIndex ?? undefined}
               sandboxIndices={[]}
+              disabled={playground.isPlaying || playground.currentStepIndex > 0}
               onTileClick={playground.selectTile}
               targetLabel={
                 playground.currentStep?.target
@@ -96,12 +98,12 @@ function App() {
           </div>
 
           <p className="hint">
-            <strong>Manual mode:</strong> click any tile, then click another to swap.
+            <strong>Manual mode:</strong> click any tile, then click another to reverse the range between them.
             {playground.selectedTileIndex !== null && (
               <>
                 {' '}
                 <span className="hintActive">
-                  Tile {playground.selectedTileIndex} selected — click another to swap.
+                  Tile {playground.selectedTileIndex} selected — click another to reverse the range.
                 </span>
               </>
             )}
@@ -110,7 +112,7 @@ function App() {
           <div className="playbackRow">
             <PlayControls
               currentStep={playground.currentStepIndex}
-              totalSteps={playground.steps.length + 1}
+              totalSteps={playground.steps.length}
               isPlaying={playground.isPlaying}
               speed={speed}
               onPrev={playground.prevStep}

@@ -29,9 +29,11 @@ export function PlayControls({
   onPlayPause,
   onSpeedChange,
 }: PlayControlsProps) {
-  const atStart = currentStep === 0
-  const atEnd = currentStep >= totalSteps - 1
-  const displayStep = currentStep + 1
+  const maxStep = Math.max(0, totalSteps)
+  const displayStep = Math.min(Math.max(0, currentStep), maxStep)
+  const atStart = displayStep === 0
+  const atEnd = displayStep >= maxStep
+  const progressPercent = maxStep === 0 ? 100 : (displayStep / maxStep) * 100
 
   return (
     <div className={styles.bar}>
@@ -69,17 +71,17 @@ export function PlayControls({
           className={styles.progressBar}
           role="progressbar"
           aria-valuenow={displayStep}
-          aria-valuemin={1}
-          aria-valuemax={totalSteps}
+          aria-valuemin={0}
+          aria-valuemax={maxStep}
           aria-label="Algorithm progress"
         >
           <div
             className={styles.progressFill}
-            style={{ width: `${(displayStep / totalSteps) * 100}%` }}
+            style={{ width: `${progressPercent}%` }}
           />
         </div>
         <span className={styles.stepCounter}>
-          {displayStep} / {totalSteps}
+          {displayStep} / {maxStep}
         </span>
       </div>
 

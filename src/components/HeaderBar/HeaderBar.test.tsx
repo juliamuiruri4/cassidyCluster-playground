@@ -13,7 +13,7 @@ describe('HeaderBar', () => {
 
   it('renders brand name and the three mode tabs', () => {
     render(<HeaderBar {...defaultProps} />)
-    expect(screen.getByText('cassidyCluster')).toBeInTheDocument()
+    expect(screen.getByText('cassidyCluster Playground')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /colors/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /letters/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /numbers/i })).toBeInTheDocument()
