@@ -1,0 +1,153 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md, 16px);
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-default, #e8e6e1);
+  border-radius: var(--radius-xl, 16px);
+  padding: var(--space-sm, 8px) var(--space-md, 16px);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.05));
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs, 4px);
+}
+
+.transportButton {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-md, 8px);
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--text-secondary, #6b6b6b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--duration-fast, 150ms);
+}
+
+.transportButton:hover:not(:disabled) {
+  background: var(--bg-muted, #f3f2ee);
+}
+
+.transportButton:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.transportButton:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg-primary, #fafaf8),
+    0 0 0 4px var(--accent-primary, #2a7de1);
+}
+
+.playButton {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: var(--accent-primary, #2a7de1);
+  color: white;
+  border-radius: var(--radius-md, 8px);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background var(--duration-fast, 150ms),
+    transform var(--duration-fast, 150ms);
+}
+
+.playButton:hover {
+  background: var(--accent-primary-hover, #1a5fc8);
+}
+
+.playButton:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg-primary, #fafaf8),
+    0 0 0 4px var(--accent-primary, #2a7de1);
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm, 8px);
+}
+
+.progressBar {
+  width: 120px;
+  height: 3px;
+  background: var(--bg-muted, #f3f2ee);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--accent-primary, #2a7de1);
+  border-radius: 2px;
+  transition: width var(--duration-fast, 150ms) var(--ease-out, ease-out);
+}
+
+.stepCounter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--text-secondary, #6b6b6b);
+  white-space: nowrap;
+}
+
+.speedControl {
+  display: flex;
+  gap: 2px;
+}
+
+.speedButton {
+  padding: 4px 8px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm, 4px);
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--text-secondary, #6b6b6b);
+  cursor: pointer;
+  transition: color var(--duration-fast, 150ms);
+}
+
+.speedButton:hover {
+  color: var(--text-primary, #1a1a1a);
+}
+
+.speedButton.activeSpeed {
+  color: var(--accent-primary, #2a7de1);
+  border-bottom: 2px solid var(--accent-primary, #2a7de1);
+}
+
+.speedButton:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg-primary, #fafaf8),
+    0 0 0 4px var(--accent-primary, #2a7de1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressFill,
+  .transportButton,
+  .playButton {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .bar {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}

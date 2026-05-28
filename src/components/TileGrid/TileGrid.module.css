@@ -1,0 +1,41 @@
+.gridContainer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-3xl, 64px) 0;
+}
+
+.arcContainer {
+  position: absolute;
+  top: var(--space-lg, 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 50px;
+  pointer-events: none;
+}
+
+.arc {
+  width: 100%;
+  height: 100%;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (max-width: 1023px) {
+  .grid { gap: 6px; }
+}
+
+@media (max-width: 767px) {
+  .grid { gap: 4px; }
+  .gridContainer {
+    padding: var(--space-xl, 32px) 0;
+    overflow-x: auto;
+  }
+}
