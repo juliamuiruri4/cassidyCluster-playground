@@ -85,8 +85,10 @@
 }
 
 .tile--highlighted {
-  transform: scale(1.08);
-  box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.08));
+  box-shadow:
+    0 0 0 2px var(--accent-primary, #2a7de1),
+    var(--shadow-tile-hover, 0 4px 16px rgba(0, 0, 0, 0.15));
+  filter: brightness(1.06);
 }
 
 .tile--sandbox {

@@ -9,9 +9,9 @@ import { usePlayground } from './hooks/usePlayground'
 import './App.css'
 
 const PLAY_DELAY_BY_SPEED: Record<PlaySpeed, number> = {
-  0.5: 1200,
-  1: 800,
-  2: 400,
+  0.5: 1400,
+  1: 900,
+  2: 550,
 }
 
 function App() {
